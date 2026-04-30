@@ -4,16 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lim Zong Xin</title>
-    <!-- Tailwind CSS via CDN -->
-    <!-- <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> -->
+    <meta name="description"
+        content="Portfolio of Lim Zong Xin, a software engineer building reliable web products with practical business impact.">
+    <title>Lim Zong Xin | Software Engineer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
-        }
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ["Inter", "sans-serif"],
+                    },
+                    colors: {
+                        brand: {
+                            50: "#eef4ff",
+                            500: "#4f7cff",
+                            600: "#3f6af2",
+                            700: "#3658d4"
+                        }
+                    },
+                    boxShadow: {
+                        soft: "0 10px 30px -14px rgba(15, 23, 42, 0.35)",
+                    }
+                }
+            }
+        };
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <style>
@@ -23,153 +41,292 @@
     </style>
 </head>
 
-<body class="bg-gray-100 text-gray-800 font-inter dark:bg-gray-900 dark:text-gray-200">
+<body class="font-inter bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 selection:bg-brand-500/25">
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+        <div
+            class="absolute -top-24 -right-20 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl dark:bg-brand-500/15">
+        </div>
+        <div
+            class="absolute bottom-0 -left-20 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl dark:bg-cyan-500/10">
+        </div>
+    </div>
 
-    <!-- Navigation -->
-    <header class="fixed top-0 w-full bg-white shadow-md p-4 dark:bg-gray-800">
-        <nav class="flex justify-between items-center">
-            <a href="#hero" class="text-2xl font-bold text-gray-800 dark:text-white">LZX</a>
-            <div class="flex items-center space-x-8">
-                <a href="#hero"
-                    class="text-gray-600 hover:text-blue-500 dark:text-gray-300 dark:hover:text-blue-400">Home</a>
+    <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+            <a href="#home" class="text-lg font-extrabold tracking-tight">LZX<span class="text-brand-600">.</span></a>
+            <div class="hidden items-center gap-6 text-sm font-medium md:flex">
+                <a href="#about" class="hover:text-brand-600">About</a>
+                <a href="#skills" class="hover:text-brand-600">Skills</a>
+                <a href="#experience" class="hover:text-brand-600">Experience</a>
+                <a href="#projects" class="hover:text-brand-600">Projects</a>
+                <a href="#contact" class="hover:text-brand-600">Contact</a>
                 <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
-                    class="text-gray-600 hover:text-blue-500 dark:text-gray-300 dark:hover:text-blue-400">Blog</a>
-                <div class="flex items-center space-x-4">
-                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Dark Mode</span>
-                    <button id="dark-mode-toggle"
-                        class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-200 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-blue-600">
-                        <span
-                            class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0 dark:translate-x-5"></span>
-                    </button>
-                </div>
+                    class="rounded-full border border-slate-300 px-4 py-1.5 text-xs uppercase tracking-wide hover:border-brand-600 hover:text-brand-600 dark:border-slate-700">
+                    Blog
+                </a>
+                <button id="dark-mode-toggle"
+                    class="relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-slate-200 transition dark:bg-slate-700"
+                    aria-label="Toggle dark mode">
+                    <span id="dark-toggle-knob"
+                        class="h-5 w-5 translate-x-0.5 rounded-full bg-white shadow transition-transform dark:translate-x-[1.55rem]"></span>
+                </button>
             </div>
+            <button id="menu-toggle" class="rounded-md border border-slate-300 p-2 md:hidden dark:border-slate-700"
+                aria-label="Toggle menu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
         </nav>
+        <div id="mobile-menu" class="hidden border-t border-slate-200 px-4 py-3 md:hidden dark:border-slate-800">
+            <div class="flex flex-col gap-3 text-sm font-medium">
+                <a href="#about" class="hover:text-brand-600">About</a>
+                <a href="#skills" class="hover:text-brand-600">Skills</a>
+                <a href="#experience" class="hover:text-brand-600">Experience</a>
+                <a href="#projects" class="hover:text-brand-600">Projects</a>
+                <a href="#contact" class="hover:text-brand-600">Contact</a>
+                <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-brand-600">Blog</a>
+                <button id="dark-mode-toggle-mobile"
+                    class="w-fit rounded-full border border-slate-300 px-3 py-1 text-left text-xs uppercase tracking-wide dark:border-slate-700">
+                    Toggle Dark Mode
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="pt-16">
+    <main id="home">
+        <section class="mx-auto grid min-h-[88vh] max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <div data-aos="fade-up">
+                <p class="mb-4 inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-700 dark:bg-brand-500/15 dark:text-brand-200">
+                    Open to software engineering opportunities
+                </p>
+                <h1 class="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                    Lim Zong Xin
+                    <span class="block text-brand-600">Software Engineer</span>
+                </h1>
+                <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                    I build practical web applications that improve business workflows and user experience. I enjoy
+                    turning real-world requirements into clean, maintainable products.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#projects"
+                        class="rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-700">
+                        View Projects
+                    </a>
+                    <a href="#contact"
+                        class="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold transition hover:border-brand-600 hover:text-brand-600 dark:border-slate-700">
+                        Contact Me
+                    </a>
+                </div>
+                <div class="mt-10 flex flex-wrap gap-5 text-sm text-slate-600 dark:text-slate-400">
+                    <span>Based in Malaysia</span>
+                    <span>2+ years professional experience</span>
+                    <span>English | Mandarin</span>
+                </div>
+            </div>
 
-        <!-- Hero Section -->
-        <section id="hero" class="min-h-screen flex flex-col justify-center items-center bg-white dark:bg-gray-800"
-            data-aos="fade-up">
-            <h1 class="text-5xl font-bold mb-4">Hi, I'm Lim Zong Xin</h1>
-            <p class="text-xl mb-8">Software Engineer</p>
-            <a href="#experience" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600">See My Work</a>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="py-16 bg-gray-50 dark:bg-gray-800" data-aos="fade-up">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold mb-8 text-center">Experience & Projects</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Experience Item 1 -->
-                    <div
-                        class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 dark:bg-gray-700">
-                        <h3 class="text-xl font-semibold mb-2">This website</h3>
-                        <p class="text-gray-600 mb-4 dark:text-gray-300">Practicing my skills in HTML, Tailwind CSS, JavaScript, and Formspree.
-                        </p>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Tech: HTML, Tailwind CSS, JavaScript,
-                            Formspree</p>
+            <div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft dark:border-slate-800 dark:bg-slate-900"
+                data-aos="fade-up" data-aos-delay="150">
+                <h2 class="text-lg font-semibold">Quick Snapshot</h2>
+                <dl class="mt-6 space-y-4 text-sm">
+                    <div class="flex items-start justify-between gap-6">
+                        <dt class="text-slate-500 dark:text-slate-400">Primary Stack</dt>
+                        <dd class="text-right font-medium">PHP, JavaScript, Tailwind CSS, MySQL</dd>
                     </div>
-                    <!-- Experience Item 2 -->
-                    <div
-                        class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 dark:bg-gray-700">
-                        <h3 class="text-xl font-semibold mb-2">Software Engineer @ Weilong Electronics</h3>
-                        <p class="text-gray-600 mb-4 dark:text-gray-300">
-                            Developed and maintained web applications using PHP and Yii framework.
-                            Implemented new features and bug fixes to enhance user experience.
-                            Collaborated with cross-functional teams to deliver high-quality software solutions.
-                        </p>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Tech: PHP, Yii framework</p>
+                    <div class="flex items-start justify-between gap-6">
+                        <dt class="text-slate-500 dark:text-slate-400">Current Focus</dt>
+                        <dd class="text-right font-medium">Modern frontend practices and scalable backend design</dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-6">
+                        <dt class="text-slate-500 dark:text-slate-400">Career Goal</dt>
+                        <dd class="text-right font-medium">Build products that are both technically solid and user-first</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="about" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8" data-aos="fade-up">
+            <div class="grid gap-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-soft dark:border-slate-800 dark:bg-slate-900 lg:grid-cols-3">
+                <div class="lg:col-span-1">
+                    <h2 class="text-3xl font-bold">About Me</h2>
+                </div>
+                <div class="space-y-4 text-slate-600 dark:text-slate-300 lg:col-span-2">
+                    <p>
+                        I am a software engineer with hands-on experience developing and maintaining production web
+                        applications. I value readable code, stable releases, and strong collaboration with product and
+                        operations teams.
+                    </p>
+                    <p>
+                        At Weilong Electronics, I worked on feature delivery and bug resolution in PHP/Yii applications,
+                        helping internal users complete tasks faster and with fewer errors.
+                    </p>
+                    <p>
+                        Outside of work, I build personal projects to sharpen my frontend and full-stack skills, and I
+                        document what I learn through writing.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8" data-aos="fade-up">
+            <h2 class="text-3xl font-bold">Skills</h2>
+            <div class="mt-8 grid gap-6 md:grid-cols-3">
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+                    <h3 class="font-semibold">Frontend</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">HTML, CSS, Tailwind CSS, JavaScript, responsive UI design, accessibility basics</p>
+                </article>
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+                    <h3 class="font-semibold">Backend</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">PHP, Yii framework, REST API integration, server-side validation, authentication flows</p>
+                </article>
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+                    <h3 class="font-semibold">Tools & Workflow</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Git/GitHub, issue tracking, debugging, requirement analysis, cross-team collaboration</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="experience" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8" data-aos="fade-up">
+            <h2 class="text-3xl font-bold">Experience</h2>
+            <div class="mt-8 space-y-6">
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xl font-semibold">Software Engineer · Weilong Electronics</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">2023 - Present</p>
+                    </div>
+                    <ul class="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-600 dark:text-slate-300">
+                        <li>Developed and maintained internal web applications using PHP and Yii framework.</li>
+                        <li>Implemented new modules and resolved defects to improve user productivity and system reliability.</li>
+                        <li>Worked with stakeholders to refine requirements and deliver practical, maintainable solutions.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="projects" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8" data-aos="fade-up">
+            <h2 class="text-3xl font-bold">Featured Projects</h2>
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 dark:border-slate-800 dark:bg-slate-900">
+                    <h3 class="text-lg font-semibold">Personal Portfolio Website</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+                        A responsive portfolio site focused on clean UI, clear storytelling, dark mode support, and
+                        smooth navigation to showcase skills and work.
+                    </p>
+                    <p class="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        HTML · Tailwind CSS · JavaScript · Formspree
+                    </p>
+                </article>
+                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 dark:border-slate-800 dark:bg-slate-900">
+                    <h3 class="text-lg font-semibold">Business Workflow Improvements</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+                        Delivered feature enhancements and bug fixes for production systems to streamline day-to-day
+                        operations and reduce friction for internal teams.
+                    </p>
+                    <p class="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        PHP · Yii Framework · MySQL
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8" data-aos="fade-up">
+            <div class="grid gap-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-soft dark:border-slate-800 dark:bg-slate-900 lg:grid-cols-2">
+                <div>
+                    <h2 class="text-3xl font-bold">Let us build something useful</h2>
+                    <p class="mt-4 text-slate-600 dark:text-slate-300">
+                        I am open to software engineering roles and interesting product collaborations. Feel free to
+                        reach out through the form or connect on social platforms.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-4 text-sm">
+                        <a href="https://www.linkedin.com/in/zong-xin-lim-5745a3197/" target="_blank" rel="noopener noreferrer"
+                            class="rounded-lg border border-slate-300 px-4 py-2 hover:border-brand-600 hover:text-brand-600 dark:border-slate-700">
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/lzx932001" target="_blank" rel="noopener noreferrer"
+                            class="rounded-lg border border-slate-300 px-4 py-2 hover:border-brand-600 hover:text-brand-600 dark:border-slate-700">
+                            GitHub
+                        </a>
+                        <a href="mailto:your-email@example.com"
+                            class="rounded-lg border border-slate-300 px-4 py-2 hover:border-brand-600 hover:text-brand-600 dark:border-slate-700">
+                            your-email@example.com
+                        </a>
                     </div>
                 </div>
+                <form action="https://formspree.io/f/mvgrqyvv" method="POST" class="space-y-4">
+                    <input type="text" name="name" placeholder="Your Name"
+                        class="w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 text-sm outline-none ring-brand-500 transition focus:ring-2 dark:border-slate-700"
+                        required>
+                    <input type="email" name="email" placeholder="Your Email"
+                        class="w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 text-sm outline-none ring-brand-500 transition focus:ring-2 dark:border-slate-700"
+                        required>
+                    <textarea name="message" placeholder="Tell me a little about your project..."
+                        class="h-32 w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 text-sm outline-none ring-brand-500 transition focus:ring-2 dark:border-slate-700"
+                        required></textarea>
+                    <button type="submit"
+                        class="w-full rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">
+                        Send Message
+                    </button>
+                </form>
             </div>
         </section>
-
-        <!-- Contact Form Section -->
-        <section class="py-16 bg-gray-50 dark:bg-gray-800" data-aos="fade-up">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold mb-8 text-center">Contact Me</h2>
-                <div class="max-w-md mx-auto">
-                    <form action="https://formspree.io/f/mvgrqyvv" method="POST" class="space-y-4">
-                        <input type="text" name="name" placeholder="Your Name"
-                            class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
-                            required>
-                        <input type="email" name="email" placeholder="Your Email"
-                            class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
-                            required>
-                        <textarea name="message" placeholder="Your Message"
-                            class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
-                            required></textarea>
-                        <button type="submit"
-                            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Send</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-16 bg-white dark:bg-gray-800" data-aos="fade-up">
-            <div class="container mx-auto px-4 text-center">
-                <h2 class="text-3xl font-bold mb-8">Get in Touch</h2>
-                <p class="mb-4">Check out my other profiles.</p>
-                <div class="flex justify-center space-x-6">
-                    <a href="https://www.linkedin.com/in/zong-xin-lim-5745a3197/"
-                        class="text-blue-500 hover:underline">LinkedIn</a>
-                    <a href="https://github.com/lzx932001" class="text-blue-500 hover:underline">GitHub</a>
-                </div>
-            </div>
-        </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-4 text-center">
-        <p>&copy; 2025 Lim Zong Xin. All rights reserved.</p>
+    <footer class="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <p>&copy; 2026 Lim Zong Xin. All rights reserved.</p>
     </footer>
 
     <button id="back-to-top"
-        class="fixed bottom-4 right-4 bg-blue-500 text-white w-16 h-16 flex items-center justify-center rounded-full shadow-md hover:bg-blue-600 transition-all duration-300 text-3xl opacity-0 pointer-events-none"
-        style="display: block;">
+        class="fixed bottom-5 right-5 rounded-full bg-brand-600 p-4 text-xl text-white shadow-soft transition-all duration-300 hover:bg-brand-700 opacity-0 pointer-events-none"
+        aria-label="Back to top">
         ↑
     </button>
 
     <script>
-        AOS.init({ duration: 1000 });
-    </script>
-    <script>
-        const toggleButton = document.getElementById('dark-mode-toggle');
+        AOS.init({ duration: 850, once: true });
 
-        // On page load, check for saved preference
-        if (localStorage.getItem('darkMode') === 'enabled') {
-            document.documentElement.classList.add('dark');
-        }
+        const applyDarkMode = (enabled) => {
+            document.documentElement.classList.toggle("dark", enabled);
+            localStorage.setItem("darkMode", enabled ? "enabled" : "disabled");
+        };
 
-        toggleButton.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
+        const initialDarkMode = localStorage.getItem("darkMode") === "enabled";
+        applyDarkMode(initialDarkMode);
 
-            if (document.documentElement.classList.contains('dark')) {
-                localStorage.setItem('darkMode', 'enabled');
-            } else {
-                localStorage.setItem('darkMode', 'disabled');
-            }
-        });
-    </script>
-    <script>
-        const backToTopButton = document.getElementById('back-to-top');
+        const darkToggleDesktop = document.getElementById("dark-mode-toggle");
+        const darkToggleMobile = document.getElementById("dark-mode-toggle-mobile");
 
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 200) {
-                backToTopButton.classList.add('opacity-100', 'pointer-events-auto');
-                backToTopButton.classList.remove('opacity-0', 'pointer-events-none');
-            } else {
-                backToTopButton.classList.remove('opacity-100', 'pointer-events-auto');
-                backToTopButton.classList.add('opacity-0', 'pointer-events-none');
-            }
+        darkToggleDesktop.addEventListener("click", () => {
+            applyDarkMode(!document.documentElement.classList.contains("dark"));
         });
 
-        backToTopButton.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        darkToggleMobile.addEventListener("click", () => {
+            applyDarkMode(!document.documentElement.classList.contains("dark"));
+        });
+
+        const backToTopButton = document.getElementById("back-to-top");
+        window.addEventListener("scroll", () => {
+            const shouldShow = window.scrollY > 320;
+            backToTopButton.classList.toggle("opacity-0", !shouldShow);
+            backToTopButton.classList.toggle("pointer-events-none", !shouldShow);
+            backToTopButton.classList.toggle("opacity-100", shouldShow);
+            backToTopButton.classList.toggle("pointer-events-auto", shouldShow);
+        });
+
+        backToTopButton.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuToggle.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        document.querySelectorAll("#mobile-menu a").forEach((link) => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
         });
     </script>
 </body>
