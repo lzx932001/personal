@@ -5,83 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Posts by Lim Zong Xin — notes and writing on this site.">
+    <meta name="author" content="Lim Zong Xin">
     <meta name="theme-color" content="#07090f">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="canonical" href="https://lzx932001.github.io/personal/blog.html">
+    <meta property="og:title" content="Posts | Lim Zong Xin">
+    <meta property="og:description" content="Posts by Lim Zong Xin — notes and writing on this site.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lzx932001.github.io/personal/blog.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Posts | Lim Zong Xin">
+    <meta name="twitter:description" content="Posts by Lim Zong Xin — notes and writing on this site.">
     <title>Posts | Lim Zong Xin</title>
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ["Space Grotesk", "system-ui", "sans-serif"],
-                        body: ["Inter", "system-ui", "sans-serif"],
-                    },
-                    colors: {
-                        ink: {
-                            950: "#07090f",
-                            900: "#0b0f1a",
-                            800: "#121826",
-                            700: "#1a2234",
-                        },
-                        accent: {
-                            300: "#7dd3fc",
-                            400: "#38bdf8",
-                            500: "#0ea5e9",
-                            600: "#0284c7",
-                        },
-                    },
-                    boxShadow: {
-                        glow: "0 0 40px -10px rgba(14, 165, 233, 0.35)",
-                        card: "0 20px 50px -24px rgba(0, 0, 0, 0.55)",
-                    },
-                    backgroundImage: {
-                        "grid-fade":
-                            "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)",
-                    },
-                },
-            },
-        };
-    </script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <style>
-        body { font-family: Inter, system-ui, sans-serif; }
-        .font-display { font-family: "Space Grotesk", system-ui, sans-serif; }
-        .hero-grid {
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
-        }
-        .surface {
-            background: rgba(18, 24, 38, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            backdrop-filter: blur(12px);
-        }
-        html:not(.dark) .surface {
-            background: rgba(255, 255, 255, 0.88);
-            border-color: rgba(15, 23, 42, 0.08);
-        }
-        .brand-mark { transition: transform 0.2s ease, filter 0.2s ease; }
-        .brand-link:hover .brand-mark {
-            transform: translateY(-1px);
-            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.35));
-        }
-        .theme-knob { transition: transform 0.2s ease; }
-        html.dark .theme-knob { transform: translateX(1.35rem); }
-        html:not(.dark) .theme-knob { transform: translateX(0.15rem); }
-        :focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
-        .post-card:hover {
-            border-color: rgba(14, 165, 233, 0.45);
-            box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.12), 0 20px 50px -24px rgba(0, 0, 0, 0.55);
-        }
-    </style>
 </head>
 
 <body class="font-body bg-slate-50 text-slate-800 antialiased dark:bg-ink-950 dark:text-slate-100 selection:bg-accent-500/30">
+    <a href="#main" class="skip-link">Skip to content</a>
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div class="absolute inset-0 bg-grid-fade hero-grid opacity-60 dark:opacity-100"></div>
         <div class="absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-accent-500/15 blur-3xl dark:bg-accent-500/10"></div>
@@ -103,15 +51,15 @@
                 </span>
             </a>
             <div class="hidden items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
-                <a href="blog.html"
+                <a href="blog.html" aria-current="page"
                     class="rounded-full border border-accent-500/40 bg-accent-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-300">
                     Posts
                 </a>
                 <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
                     class="rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:border-accent-500 hover:text-accent-600 dark:border-white/10 dark:hover:border-accent-400 dark:hover:text-accent-300">
-                    Blog ↗
+                    Bear Blog ↗<span class="sr-only"> (opens in a new tab)</span>
                 </a>
-                <button id="dark-mode-toggle" type="button"
+                <button id="dark-mode-toggle" type="button" aria-pressed="true"
                     class="relative inline-flex h-7 w-12 items-center rounded-full border border-slate-300 bg-slate-200 transition dark:border-white/10 dark:bg-ink-700"
                     aria-label="Toggle light and dark mode">
                     <span class="theme-knob absolute left-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] shadow dark:bg-ink-900">
@@ -130,10 +78,10 @@
         </nav>
         <div id="mobile-menu" class="hidden border-t border-slate-200 px-4 py-4 dark:border-white/5 md:hidden">
             <div class="flex flex-col gap-3 text-sm font-medium text-slate-700 dark:text-slate-200">
-                <a href="blog.html" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Posts</a>
+                <a href="blog.html" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5" aria-current="page">Posts</a>
                 <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
-                    class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Blog ↗</a>
-                <button id="dark-mode-toggle-mobile" type="button"
+                    class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Bear Blog ↗<span class="sr-only"> (opens in a new tab)</span></a>
+                <button id="dark-mode-toggle-mobile" type="button" aria-pressed="true"
                     class="mt-1 w-fit rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide dark:border-white/10">
                     Toggle theme
                 </button>
@@ -141,7 +89,7 @@
         </div>
     </header>
 
-    <main class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <main id="main" class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent-600 dark:text-accent-400">Writing</p>
@@ -152,62 +100,171 @@
                         class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400">Bear Blog</a>.
                 </p>
             </div>
-            <a href="blog-create.html"
-                class="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-accent-600">
-                <span class="text-lg leading-none">+</span>
-                Add post
-            </a>
+            <div id="owner-tools" class="hidden flex flex-wrap items-center gap-3">
+                <p id="signed-in-as" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                <a href="blog-create.html"
+                    class="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-accent-600">
+                    <span class="text-lg leading-none" aria-hidden="true">+</span>
+                    Add post
+                </a>
+                <button id="sign-out" type="button"
+                    class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-white/15">
+                    Sign out
+                </button>
+            </div>
+            <button id="owner-signin-toggle" type="button"
+                class="hidden rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-white/15">
+                Owner sign in
+            </button>
         </div>
 
-        <div id="posts-list" class="space-y-4" aria-live="polite"></div>
+        <div id="setup-note" class="surface mb-8 hidden rounded-2xl p-6 shadow-card sm:p-8">
+            <p class="font-display text-lg font-semibold">Posts are not available yet</p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                This page reads posts from Supabase once setup is finished.
+            </p>
+            <details class="mt-4 text-sm">
+                <summary class="cursor-pointer font-medium text-accent-600 dark:text-accent-400">Owner setup</summary>
+                <ol class="mt-3 list-decimal space-y-1 pl-5 text-slate-600 dark:text-slate-300">
+                    <li>Replace <code>YOUR_OWNER_EMAIL</code> in <code>supabase/migrations/20261207120000_create_posts.sql</code> and run it.</li>
+                    <li>Put the project URL, anon key, and the same email in <code>js/config.js</code>.</li>
+                    <li>Follow <code>supabase/README.md</code>.</li>
+                </ol>
+            </details>
+        </div>
+
+        <div id="auth-root" class="mb-8 hidden"></div>
+
+        <div id="legacy-import" class="surface mb-8 hidden rounded-2xl p-6 shadow-card">
+            <p id="legacy-copy" class="text-sm text-slate-600 dark:text-slate-300"></p>
+            <button id="import-legacy" type="button"
+                class="mt-4 rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-600">
+                Publish saved posts
+            </button>
+        </div>
+
+        <p id="posts-status" class="mb-4 text-sm text-slate-500 dark:text-slate-400" role="status" aria-live="polite">Loading posts…</p>
+        <div id="posts-list" class="space-y-4"></div>
 
         <div id="empty-state" class="surface hidden rounded-2xl p-10 text-center shadow-card">
             <p class="font-display text-lg font-semibold">No posts yet</p>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Click <strong>Add post</strong> to write and publish your first entry.
-            </p>
-            <a href="blog-create.html"
-                class="mt-6 inline-flex rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-600">
-                Create your first post
-            </a>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Published notes will show up here for everyone.</p>
         </div>
+        <noscript>
+            <p class="surface mt-6 rounded-2xl p-6 text-sm">Posts on this page need JavaScript.</p>
+        </noscript>
     </main>
 
     <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-white/5 dark:text-slate-400">
         <p>&copy; 2026 Lim Zong Xin. All rights reserved.</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+        integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+        crossorigin="anonymous"></script>
+    <script src="js/config.js"></script>
     <script src="js/blog-store.js"></script>
+    <script src="js/owner-auth.js"></script>
     <script src="js/theme.js"></script>
     <script>
         (function () {
+            const statusEl = document.getElementById("posts-status");
             const listEl = document.getElementById("posts-list");
             const emptyEl = document.getElementById("empty-state");
-            const posts = BlogStore.getPosts();
+            const setupEl = document.getElementById("setup-note");
+            const toolsEl = document.getElementById("owner-tools");
+            const toggleEl = document.getElementById("owner-signin-toggle");
+            const authRoot = document.getElementById("auth-root");
+            const legacyEl = document.getElementById("legacy-import");
+            const legacyCopy = document.getElementById("legacy-copy");
+            const importButton = document.getElementById("import-legacy");
 
-            if (!posts.length) {
-                emptyEl.classList.remove("hidden");
-                return;
+            function applyOwner(detail) {
+                const configured = Boolean(detail && detail.configured);
+                const owner = Boolean(detail && detail.owner);
+                setupEl.classList.toggle("hidden", configured);
+                toggleEl.classList.toggle("hidden", !configured || owner);
+                toolsEl.classList.toggle("hidden", !owner);
+                if (!configured || owner) authRoot.classList.add("hidden");
+                const signedIn = document.getElementById("signed-in-as");
+                if (signedIn) signedIn.textContent = owner ? "Signed in as " + detail.email : "";
+                if (!owner) {
+                    legacyEl.classList.add("hidden");
+                    return;
+                }
+                const legacy = BlogStore.readLegacyPosts();
+                if (!legacy.length) {
+                    legacyEl.classList.add("hidden");
+                    return;
+                }
+                legacyEl.classList.remove("hidden");
+                legacyCopy.textContent = "This browser still has " + legacy.length +
+                    (legacy.length === 1 ? " post" : " posts") +
+                    " saved only on this device. Publish them so everyone can read them.";
             }
 
-            emptyEl.classList.add("hidden");
-            listEl.innerHTML = posts.map((post) => {
-                const date = BlogStore.formatPublishDate(post.publishedAt);
-                const preview = BlogStore.escapeHtml(
-                    post.content.length > 160 ? post.content.slice(0, 160).trim() + "…" : post.content
-                );
-                return `
-                    <a href="blog-post.html?id=${encodeURIComponent(post.id)}"
-                        class="post-card surface block rounded-2xl p-6 shadow-card transition duration-300 hover:-translate-y-0.5">
-                        <time class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400"
-                            datetime="${BlogStore.escapeHtml(post.publishedAt)}">${BlogStore.escapeHtml(date)}</time>
-                        <h2 class="mt-2 font-display text-xl font-semibold text-slate-900 dark:text-white">
-                            ${BlogStore.escapeHtml(post.title)}
-                        </h2>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">${preview}</p>
-                    </a>
-                `;
-            }).join("");
+            async function loadPosts() {
+                if (!BlogStore.isConfigured()) {
+                    statusEl.textContent = "";
+                    listEl.innerHTML = "";
+                    emptyEl.classList.add("hidden");
+                    return;
+                }
+                statusEl.textContent = "Loading posts…";
+                try {
+                    const posts = await BlogStore.getPosts();
+                    statusEl.textContent = "";
+                    if (!posts.length) {
+                        listEl.innerHTML = "";
+                        emptyEl.classList.remove("hidden");
+                        return;
+                    }
+                    emptyEl.classList.add("hidden");
+                    listEl.innerHTML = posts.map((post) => {
+                        const date = BlogStore.formatPublishDate(post.publishedAt);
+                        const plain = String(post.content || "").replace(/\s+/g, " ").trim();
+                        const preview = BlogStore.escapeHtml(plain.length > 160 ? plain.slice(0, 160).trim() + "…" : plain);
+                        return `
+                            <a href="blog-post.html?id=${encodeURIComponent(post.id)}"
+                                class="post-card surface block rounded-2xl p-6 shadow-card transition duration-300 hover:-translate-y-0.5">
+                                <time class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                                    datetime="${BlogStore.escapeHtml(post.publishedAt)}">${BlogStore.escapeHtml(date)}</time>
+                                <h2 class="mt-2 font-display text-xl font-semibold text-slate-900 dark:text-white">
+                                    ${BlogStore.escapeHtml(post.title)}
+                                </h2>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">${preview}</p>
+                            </a>
+                        `;
+                    }).join("");
+                } catch (err) {
+                    statusEl.textContent = err.message || "Posts could not be loaded.";
+                    emptyEl.classList.add("hidden");
+                }
+            }
+
+            window.addEventListener("owner-session", (event) => applyOwner(event.detail));
+
+            importButton.addEventListener("click", async () => {
+                importButton.disabled = true;
+                try {
+                    const result = await BlogStore.publishLegacyPosts();
+                    if (result.failedCount) {
+                        legacyCopy.textContent = "Published " + result.publishedCount + ". " + result.failedCount + " could not be published.";
+                    } else {
+                        legacyEl.classList.add("hidden");
+                    }
+                    await loadPosts();
+                } catch (err) {
+                    legacyCopy.textContent = err.message || "Could not publish the saved posts.";
+                } finally {
+                    importButton.disabled = false;
+                }
+            });
+
+            OwnerAuth.refresh().then((detail) => {
+                applyOwner(detail);
+                return loadPosts();
+            });
         })();
     </script>
 </body>

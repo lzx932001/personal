@@ -4,84 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create a new post on Lim Zong Xin's site.">
+    <meta name="description" content="Sign in to publish a post on Lim Zong Xin's site.">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#07090f">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>New Post | Lim Zong Xin</title>
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ["Space Grotesk", "system-ui", "sans-serif"],
-                        body: ["Inter", "system-ui", "sans-serif"],
-                    },
-                    colors: {
-                        ink: {
-                            950: "#07090f",
-                            900: "#0b0f1a",
-                            800: "#121826",
-                            700: "#1a2234",
-                        },
-                        accent: {
-                            300: "#7dd3fc",
-                            400: "#38bdf8",
-                            500: "#0ea5e9",
-                            600: "#0284c7",
-                        },
-                    },
-                    boxShadow: {
-                        glow: "0 0 40px -10px rgba(14, 165, 233, 0.35)",
-                        card: "0 20px 50px -24px rgba(0, 0, 0, 0.55)",
-                    },
-                    backgroundImage: {
-                        "grid-fade":
-                            "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)",
-                    },
-                },
-            },
-        };
-    </script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <style>
-        body { font-family: Inter, system-ui, sans-serif; }
-        .font-display { font-family: "Space Grotesk", system-ui, sans-serif; }
-        .hero-grid {
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
-        }
-        .surface {
-            background: rgba(18, 24, 38, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            backdrop-filter: blur(12px);
-        }
-        html:not(.dark) .surface {
-            background: rgba(255, 255, 255, 0.88);
-            border-color: rgba(15, 23, 42, 0.08);
-        }
-        .brand-mark { transition: transform 0.2s ease, filter 0.2s ease; }
-        .brand-link:hover .brand-mark {
-            transform: translateY(-1px);
-            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.35));
-        }
-        .theme-knob { transition: transform 0.2s ease; }
-        html.dark .theme-knob { transform: translateX(1.35rem); }
-        html:not(.dark) .theme-knob { transform: translateX(0.15rem); }
-        :focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
-        #content {
-            min-height: 280px;
-            field-sizing: content;
-        }
-    </style>
 </head>
 
 <body class="font-body bg-slate-50 text-slate-800 antialiased dark:bg-ink-950 dark:text-slate-100 selection:bg-accent-500/30">
+    <a href="#main" class="skip-link">Skip to content</a>
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div class="absolute inset-0 bg-grid-fade hero-grid opacity-60 dark:opacity-100"></div>
         <div class="absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-accent-500/15 blur-3xl dark:bg-accent-500/10"></div>
@@ -108,9 +48,9 @@
                 </a>
                 <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
                     class="rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:border-accent-500 hover:text-accent-600 dark:border-white/10 dark:hover:border-accent-400 dark:hover:text-accent-300">
-                    Blog ↗
+                    Bear Blog ↗<span class="sr-only"> (opens in a new tab)</span>
                 </a>
-                <button id="dark-mode-toggle" type="button"
+                <button id="dark-mode-toggle" type="button" aria-pressed="true"
                     class="relative inline-flex h-7 w-12 items-center rounded-full border border-slate-300 bg-slate-200 transition dark:border-white/10 dark:bg-ink-700"
                     aria-label="Toggle light and dark mode">
                     <span class="theme-knob absolute left-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] shadow dark:bg-ink-900">
@@ -131,8 +71,8 @@
             <div class="flex flex-col gap-3 text-sm font-medium text-slate-700 dark:text-slate-200">
                 <a href="blog.html" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Posts</a>
                 <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
-                    class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Blog ↗</a>
-                <button id="dark-mode-toggle-mobile" type="button"
+                    class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Bear Blog ↗<span class="sr-only"> (opens in a new tab)</span></a>
+                <button id="dark-mode-toggle-mobile" type="button" aria-pressed="true"
                     class="mt-1 w-fit rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide dark:border-white/10">
                     Toggle theme
                 </button>
@@ -140,16 +80,34 @@
         </div>
     </header>
 
-    <main class="mx-auto max-w-2xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="mb-8">
-            <a href="blog.html" class="text-sm font-medium text-accent-600 hover:underline dark:text-accent-400">← Back to posts</a>
-            <h1 class="mt-4 font-display text-3xl font-bold tracking-tight">New post</h1>
+    <main id="main" class="mx-auto max-w-2xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <a href="blog.html" class="text-sm font-medium text-accent-600 hover:underline dark:text-accent-400">← Back to posts</a>
+                <h1 class="mt-4 font-display text-3xl font-bold tracking-tight">New post</h1>
+                <p id="create-intro" class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    The compose form stays hidden until the owner verifies the emailed code.
+                </p>
+            </div>
+            <div id="owner-tools" class="hidden flex flex-wrap items-center gap-3">
+                <p id="signed-in-as" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                <button id="sign-out" type="button"
+                    class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-white/15">
+                    Sign out
+                </button>
+            </div>
+        </div>
+
+        <div id="setup-note" class="surface mb-8 hidden rounded-2xl p-6 shadow-card">
+            <p class="font-display text-lg font-semibold">Publishing is not available yet</p>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Write your post, then publish. The publish date is set automatically when you click Publish.
+                Finish the steps in <code>supabase/README.md</code>, including <code>js/config.js</code>.
             </p>
         </div>
 
-        <form id="create-form" class="surface space-y-6 rounded-2xl p-6 shadow-card sm:p-8" novalidate>
+        <div id="auth-root" class="hidden"></div>
+
+        <form id="create-form" class="surface mt-8 hidden space-y-6 rounded-2xl p-6 shadow-card sm:p-8" novalidate>
             <div>
                 <label for="title" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Title
@@ -174,7 +132,7 @@
                 <label for="content" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Content
                 </label>
-                <textarea id="content" name="content" required rows="12"
+                <textarea id="content" name="content" required rows="12" maxlength="20000"
                     placeholder="Write your blog post here…"
                     class="w-full resize-y rounded-xl border border-slate-300 bg-white/60 px-4 py-3 text-sm leading-relaxed outline-none transition focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30 dark:border-white/10 dark:bg-ink-900/50 dark:focus:border-accent-400"></textarea>
             </div>
@@ -182,7 +140,7 @@
             <p id="form-error" class="hidden text-sm font-medium text-rose-500" role="alert"></p>
 
             <div class="flex flex-wrap gap-3 pt-1">
-                <button type="submit"
+                <button id="publish-button" type="submit"
                     class="rounded-xl bg-accent-500 px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-accent-600">
                     Publish
                 </button>
@@ -198,32 +156,61 @@
         <p>&copy; 2026 Lim Zong Xin. All rights reserved.</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+        integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+        crossorigin="anonymous"></script>
+    <script src="js/config.js"></script>
     <script src="js/blog-store.js"></script>
+    <script src="js/owner-auth.js"></script>
     <script src="js/theme.js"></script>
     <script>
         (function () {
-            const todayHint = document.getElementById("today-hint");
-            todayHint.textContent = BlogStore.formatPublishDate(new Date().toISOString());
-
             const form = document.getElementById("create-form");
+            const setup = document.getElementById("setup-note");
+            const authRoot = document.getElementById("auth-root");
+            const tools = document.getElementById("owner-tools");
             const errorEl = document.getElementById("form-error");
+            document.getElementById("today-hint").textContent = BlogStore.formatPublishDate(new Date().toISOString());
 
-            form.addEventListener("submit", (event) => {
+            function apply(detail) {
+                const configured = Boolean(detail && detail.configured);
+                const owner = Boolean(detail && detail.owner);
+                setup.classList.toggle("hidden", configured);
+                authRoot.classList.toggle("hidden", !configured || owner);
+                form.classList.toggle("hidden", !owner);
+                tools.classList.toggle("hidden", !owner);
+                const signedIn = document.getElementById("signed-in-as");
+                if (signedIn) signedIn.textContent = owner ? "Signed in as " + detail.email : "";
+                const intro = document.getElementById("create-intro");
+                if (intro) {
+                    intro.textContent = owner
+                        ? "Write the post, then publish. The date is set when you publish."
+                        : "The compose form stays hidden until the owner verifies the emailed code.";
+                }
+            }
+
+            window.addEventListener("owner-session", (event) => apply(event.detail));
+
+            form.addEventListener("submit", async (event) => {
                 event.preventDefault();
                 errorEl.classList.add("hidden");
                 errorEl.textContent = "";
-
-                const title = document.getElementById("title").value;
-                const content = document.getElementById("content").value;
-
+                const button = document.getElementById("publish-button");
+                button.disabled = true;
                 try {
-                    const post = BlogStore.addPost({ title, content });
+                    const post = await BlogStore.addPost({
+                        title: document.getElementById("title").value,
+                        content: document.getElementById("content").value,
+                    });
                     window.location.href = "blog-post.html?id=" + encodeURIComponent(post.id);
                 } catch (err) {
                     errorEl.textContent = err.message || "Could not publish this post.";
                     errorEl.classList.remove("hidden");
+                    button.disabled = false;
                 }
             });
+
+            OwnerAuth.refresh().then(apply);
         })();
     </script>
 </body>

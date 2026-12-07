@@ -3,6 +3,12 @@
  * Dark-first: defaults to dark unless user chose light.
  */
 (function () {
+    const syncThemePressed = (enabled) => {
+        document.querySelectorAll("#dark-mode-toggle, #dark-mode-toggle-mobile").forEach((button) => {
+            button.setAttribute("aria-pressed", String(enabled));
+        });
+    };
+
     const applyDarkMode = (enabled) => {
         document.documentElement.classList.toggle("dark", enabled);
         localStorage.setItem("darkMode", enabled ? "enabled" : "disabled");
@@ -10,6 +16,7 @@
             "content",
             enabled ? "#07090f" : "#f8fafc"
         );
+        syncThemePressed(enabled);
     };
 
     const stored = localStorage.getItem("darkMode");

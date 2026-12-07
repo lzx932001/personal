@@ -1,0 +1,8 @@
+# This file is served at /personal/robots.txt on the project site.
+# Crawlers that only read https://lzx932001.github.io/robots.txt will not see it
+# unless that file lives in the lzx932001.github.io repository.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://lzx932001.github.io/personal/sitemap.xml
