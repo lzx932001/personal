@@ -4,84 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Posts by Lim Zong Xin — notes and writing on this site.">
+    <meta name="description" content="Posts by Lim Zong Xin — notes published from this site's repository.">
+    <meta name="author" content="Lim Zong Xin">
     <meta name="theme-color" content="#07090f">
+    <link rel="canonical" href="https://lzx932001.github.io/personal/blog.html">
     <title>Posts | Lim Zong Xin</title>
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ["Space Grotesk", "system-ui", "sans-serif"],
-                        body: ["Inter", "system-ui", "sans-serif"],
-                    },
-                    colors: {
-                        ink: {
-                            950: "#07090f",
-                            900: "#0b0f1a",
-                            800: "#121826",
-                            700: "#1a2234",
-                        },
-                        accent: {
-                            300: "#7dd3fc",
-                            400: "#38bdf8",
-                            500: "#0ea5e9",
-                            600: "#0284c7",
-                        },
-                    },
-                    boxShadow: {
-                        glow: "0 0 40px -10px rgba(14, 165, 233, 0.35)",
-                        card: "0 20px 50px -24px rgba(0, 0, 0, 0.55)",
-                    },
-                    backgroundImage: {
-                        "grid-fade":
-                            "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)",
-                    },
-                },
-            },
-        };
-    </script>
+    <script src="js/tailwind-config.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <style>
-        body { font-family: Inter, system-ui, sans-serif; }
-        .font-display { font-family: "Space Grotesk", system-ui, sans-serif; }
-        .hero-grid {
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
-        }
-        .surface {
-            background: rgba(18, 24, 38, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            backdrop-filter: blur(12px);
-        }
-        html:not(.dark) .surface {
-            background: rgba(255, 255, 255, 0.88);
-            border-color: rgba(15, 23, 42, 0.08);
-        }
-        .brand-mark { transition: transform 0.2s ease, filter 0.2s ease; }
-        .brand-link:hover .brand-mark {
-            transform: translateY(-1px);
-            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.35));
-        }
-        .theme-knob { transition: transform 0.2s ease; }
-        html.dark .theme-knob { transform: translateX(1.35rem); }
-        html:not(.dark) .theme-knob { transform: translateX(0.15rem); }
-        :focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
-        .post-card:hover {
-            border-color: rgba(14, 165, 233, 0.45);
-            box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.12), 0 20px 50px -24px rgba(0, 0, 0, 0.55);
-        }
-    </style>
+    <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body class="font-body bg-slate-50 text-slate-800 antialiased dark:bg-ink-950 dark:text-slate-100 selection:bg-accent-500/30">
+    <a class="skip-link" href="#main">Skip to posts</a>
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div class="absolute inset-0 bg-grid-fade hero-grid opacity-60 dark:opacity-100"></div>
         <div class="absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-accent-500/15 blur-3xl dark:bg-accent-500/10"></div>
@@ -103,13 +43,15 @@
                 </span>
             </a>
             <div class="hidden items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
+                <a href="index.html" class="nav-link">Home</a>
                 <a href="blog.html"
-                    class="rounded-full border border-accent-500/40 bg-accent-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-300">
+                    class="rounded-full border border-accent-500/40 bg-accent-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-300"
+                    aria-current="page">
                     Posts
                 </a>
                 <button id="dark-mode-toggle" type="button"
                     class="relative inline-flex h-7 w-12 items-center rounded-full border border-slate-300 bg-slate-200 transition dark:border-white/10 dark:bg-ink-700"
-                    aria-label="Toggle light and dark mode">
+                    aria-label="Toggle light and dark mode" aria-pressed="true">
                     <span class="theme-knob absolute left-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] shadow dark:bg-ink-900">
                         <span class="dark:hidden">☀</span>
                         <span class="hidden dark:inline">☾</span>
@@ -126,8 +68,9 @@
         </nav>
         <div id="mobile-menu" class="hidden border-t border-slate-200 px-4 py-4 dark:border-white/5 md:hidden">
             <div class="flex flex-col gap-3 text-sm font-medium text-slate-700 dark:text-slate-200">
-                <a href="blog.html" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Posts</a>
-                <button id="dark-mode-toggle-mobile" type="button"
+                <a href="index.html" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Home</a>
+                <a href="blog.html" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5" aria-current="page">Posts</a>
+                <button id="dark-mode-toggle-mobile" type="button" aria-pressed="true"
                     class="mt-1 w-fit rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide dark:border-white/10">
                     Toggle theme
                 </button>
@@ -135,35 +78,25 @@
         </div>
     </header>
 
-    <main class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent-600 dark:text-accent-400">Writing</p>
-                <h1 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Posts</h1>
-                <p class="mt-3 max-w-lg text-sm text-slate-600 dark:text-slate-400">
-                    Notes published on this site. For my external writing, visit
-                    <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
-                        class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400">Bear Blog</a>.
-                </p>
-            </div>
-            <a href="blog-create.html"
-                class="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-accent-600">
-                <span class="text-lg leading-none">+</span>
-                Add post
-            </a>
+    <main id="main" class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-accent-600 dark:text-accent-400">Writing</p>
+            <h1 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Posts</h1>
+            <p class="mt-3 max-w-lg text-sm text-slate-600 dark:text-slate-400">
+                Notes published from this site's repository. For my external writing, visit
+                <a href="https://zongxin.bearblog.dev" target="_blank" rel="noopener noreferrer"
+                    class="text-accent-600 underline-offset-2 hover:underline dark:text-accent-400">Bear Blog</a>.
+            </p>
         </div>
 
+        <p id="posts-status" class="mb-4 text-sm text-slate-500 dark:text-slate-400" role="status"></p>
         <div id="posts-list" class="space-y-4" aria-live="polite"></div>
 
         <div id="empty-state" class="surface hidden rounded-2xl p-10 text-center shadow-card">
             <p class="font-display text-lg font-semibold">No posts yet</p>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Click <strong>Add post</strong> to write and publish your first entry.
+                New notes appear here after a Markdown file is added to the repository.
             </p>
-            <a href="blog-create.html"
-                class="mt-6 inline-flex rounded-xl bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-600">
-                Create your first post
-            </a>
         </div>
     </main>
 
@@ -171,39 +104,8 @@
         <p>&copy; 2026 Lim Zong Xin. All rights reserved.</p>
     </footer>
 
-    <script src="js/blog-store.js"></script>
     <script src="js/theme.js"></script>
-    <script>
-        (function () {
-            const listEl = document.getElementById("posts-list");
-            const emptyEl = document.getElementById("empty-state");
-            const posts = BlogStore.getPosts();
-
-            if (!posts.length) {
-                emptyEl.classList.remove("hidden");
-                return;
-            }
-
-            emptyEl.classList.add("hidden");
-            listEl.innerHTML = posts.map((post) => {
-                const date = BlogStore.formatPublishDate(post.publishedAt);
-                const preview = BlogStore.escapeHtml(
-                    post.content.length > 160 ? post.content.slice(0, 160).trim() + "…" : post.content
-                );
-                return `
-                    <a href="blog-post.html?id=${encodeURIComponent(post.id)}"
-                        class="post-card surface block rounded-2xl p-6 shadow-card transition duration-300 hover:-translate-y-0.5">
-                        <time class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400"
-                            datetime="${BlogStore.escapeHtml(post.publishedAt)}">${BlogStore.escapeHtml(date)}</time>
-                        <h2 class="mt-2 font-display text-xl font-semibold text-slate-900 dark:text-white">
-                            ${BlogStore.escapeHtml(post.title)}
-                        </h2>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">${preview}</p>
-                    </a>
-                `;
-            }).join("");
-        })();
-    </script>
+    <script type="module" src="js/blog-list.js"></script>
 </body>
 
 </html>

@@ -6,46 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Portfolio of Lim Zong Xin, a software engineer building reliable web products with practical business impact.">
+    <meta name="author" content="Lim Zong Xin">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#07090f">
+    <link rel="canonical" href="https://lzx932001.github.io/personal/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lim Zong Xin | Software Engineer">
+    <meta property="og:description"
+        content="Portfolio of Lim Zong Xin, a software engineer building reliable web products with practical business impact.">
+    <meta property="og:url" content="https://lzx932001.github.io/personal/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Lim Zong Xin | Software Engineer">
+    <meta name="twitter:description"
+        content="Portfolio of Lim Zong Xin, a software engineer building reliable web products with practical business impact.">
     <title>Lim Zong Xin | Software Engineer</title>
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ["Space Grotesk", "system-ui", "sans-serif"],
-                        body: ["Inter", "system-ui", "sans-serif"],
-                    },
-                    colors: {
-                        ink: {
-                            950: "#07090f",
-                            900: "#0b0f1a",
-                            800: "#121826",
-                            700: "#1a2234",
-                            600: "#243047",
-                        },
-                        accent: {
-                            300: "#7dd3fc",
-                            400: "#38bdf8",
-                            500: "#0ea5e9",
-                            600: "#0284c7",
-                        },
-                    },
-                    boxShadow: {
-                        glow: "0 0 40px -10px rgba(14, 165, 233, 0.35)",
-                        card: "0 20px 50px -24px rgba(0, 0, 0, 0.55)",
-                    },
-                    backgroundImage: {
-                        "grid-fade":
-                            "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)",
-                    },
-                },
-            },
-        };
-    </script>
+    <script src="js/tailwind-config.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -53,121 +30,30 @@
         rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Inter, system-ui, sans-serif;
-        }
-
-        .font-display {
-            font-family: "Space Grotesk", system-ui, sans-serif;
-        }
-
-        .hero-grid {
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
-        }
-
-        .surface {
-            background: rgba(18, 24, 38, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            backdrop-filter: blur(12px);
-        }
-
-        html:not(.dark) .surface {
-            background: rgba(255, 255, 255, 0.88);
-            border-color: rgba(15, 23, 42, 0.08);
-        }
-
-        .chip {
-            display: inline-flex;
-            align-items: center;
-            border-radius: 9999px;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            background: rgba(148, 163, 184, 0.06);
-            padding: 0.3rem 0.7rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: rgb(203 213 225);
-        }
-
-        html:not(.dark) .chip {
-            border-color: rgba(15, 23, 42, 0.1);
-            background: rgba(15, 23, 42, 0.04);
-            color: rgb(51 65 85);
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.2s ease;
-        }
-
-        .nav-link::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -0.35rem;
-            height: 2px;
-            width: 0;
-            background: #0ea5e9;
-            transition: width 0.2s ease;
-        }
-
-        .nav-link:hover::after,
-        .nav-link:focus-visible::after {
-            width: 100%;
-        }
-
-        .brand-mark {
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-
-        .brand-link:hover .brand-mark {
-            transform: translateY(-1px);
-            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.35));
-        }
-
-        .theme-knob {
-            transition: transform 0.2s ease;
-        }
-
-        html.dark .theme-knob {
-            transform: translateX(1.35rem);
-        }
-
-        html:not(.dark) .theme-knob {
-            transform: translateX(0.15rem);
-        }
-
-        .project-card:hover {
-            border-color: rgba(14, 165, 233, 0.45);
-            box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.12), 0 20px 50px -24px rgba(0, 0, 0, 0.55);
-        }
-
-        :focus-visible {
-            outline: 2px solid #38bdf8;
-            outline-offset: 3px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            [data-aos] {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lim Zong Xin",
+        "jobTitle": "Software Engineer",
+        "url": "https://lzx932001.github.io/personal/",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "MY"
+        },
+        "sameAs": [
+            "https://github.com/lzx932001",
+            "https://www.linkedin.com/in/zong-xin-lim-5745a3197/",
+            "https://zongxin.bearblog.dev"
+        ]
+    }
+    </script>
 </head>
 
 <body
     class="font-body bg-slate-50 text-slate-800 antialiased dark:bg-ink-950 dark:text-slate-100 selection:bg-accent-500/30">
+    <a class="skip-link" href="#home">Skip to content</a>
     <!-- Ambient background -->
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div class="absolute inset-0 bg-grid-fade hero-grid opacity-60 dark:opacity-100"></div>
@@ -197,15 +83,20 @@
             </a>
 
             <div class="hidden items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
+                <a href="#about" class="nav-link hidden lg:inline">About</a>
+                <a href="#skills" class="nav-link hidden lg:inline">Skills</a>
+                <a href="#experience" class="nav-link hidden lg:inline">Experience</a>
+                <a href="#projects" class="nav-link hidden lg:inline">Projects</a>
+                <a href="#contact" class="nav-link hidden lg:inline">Contact</a>
                 <a href="blog.html"
                     class="rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:border-accent-500 hover:text-accent-600 dark:border-white/10 dark:hover:border-accent-400 dark:hover:text-accent-300">
                     Posts
                 </a>
                 <button id="dark-mode-toggle" type="button"
                     class="relative inline-flex h-7 w-12 items-center rounded-full border border-slate-300 bg-slate-200 transition dark:border-white/10 dark:bg-ink-700"
-                    aria-label="Toggle light and dark mode">
+                    aria-label="Toggle light and dark mode" aria-pressed="true">
                     <span
-                        class="theme-knob absolute left-0.5 top-0.5 flex h-5.5 w-5.5 h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] shadow dark:bg-ink-900">
+                        class="theme-knob absolute left-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] shadow dark:bg-ink-900">
                         <span class="dark:hidden">☀</span>
                         <span class="hidden dark:inline">☾</span>
                     </span>
@@ -225,8 +116,13 @@
         <div id="mobile-menu"
             class="hidden border-t border-slate-200 px-4 py-4 dark:border-white/5 md:hidden">
             <div class="flex flex-col gap-3 text-sm font-medium text-slate-700 dark:text-slate-200">
+                <a href="#about" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">About</a>
+                <a href="#skills" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Skills</a>
+                <a href="#experience" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Experience</a>
+                <a href="#projects" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Projects</a>
+                <a href="#contact" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Contact</a>
                 <a href="blog.html" class="rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5">Posts</a>
-                <button id="dark-mode-toggle-mobile" type="button"
+                <button id="dark-mode-toggle-mobile" type="button" aria-pressed="true"
                     class="mt-1 w-fit rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide dark:border-white/10">
                     Toggle theme
                 </button>
@@ -551,19 +447,23 @@
                         </div>
                     </div>
 
-                    <form action="https://formspree.io/f/mvgrqyvv" method="POST" class="space-y-4 p-8 sm:p-10">
+                    <form id="contact-form" action="https://formspree.io/f/mvgrqyvv" method="POST" class="space-y-4 p-8 sm:p-10">
+                        <p class="sr-only">
+                            <label for="gotcha">Leave this field empty</label>
+                            <input id="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                        </p>
                         <div>
                             <label for="name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 Name
                             </label>
-                            <input id="name" type="text" name="name" placeholder="Your name" required
+                            <input id="name" type="text" name="name" placeholder="Your name" required autocomplete="name"
                                 class="w-full rounded-xl border border-slate-300 bg-white/60 px-4 py-3 text-sm outline-none transition focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30 dark:border-white/10 dark:bg-ink-900/50 dark:focus:border-accent-400">
                         </div>
                         <div>
                             <label for="email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 Email
                             </label>
-                            <input id="email" type="email" name="email" placeholder="you@example.com" required
+                            <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email"
                                 class="w-full rounded-xl border border-slate-300 bg-white/60 px-4 py-3 text-sm outline-none transition focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30 dark:border-white/10 dark:bg-ink-900/50 dark:focus:border-accent-400">
                         </div>
                         <div>
@@ -574,6 +474,7 @@
                                 required
                                 class="h-32 w-full resize-y rounded-xl border border-slate-300 bg-white/60 px-4 py-3 text-sm outline-none transition focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30 dark:border-white/10 dark:bg-ink-900/50 dark:focus:border-accent-400"></textarea>
                         </div>
+                        <p id="contact-status" class="text-sm text-slate-600 dark:text-slate-300" role="status" aria-live="polite"></p>
                         <button type="submit"
                             class="w-full rounded-xl bg-accent-500 px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-accent-600">
                             Send Message
@@ -616,27 +517,6 @@
             });
         }
 
-        const applyDarkMode = (enabled) => {
-            document.documentElement.classList.toggle("dark", enabled);
-            localStorage.setItem("darkMode", enabled ? "enabled" : "disabled");
-            document.querySelector('meta[name="theme-color"]')?.setAttribute(
-                "content",
-                enabled ? "#07090f" : "#f8fafc"
-            );
-        };
-
-        // Dark-first: default dark unless user explicitly chose light
-        const stored = localStorage.getItem("darkMode");
-        const initialDark = stored === null ? true : stored === "enabled";
-        applyDarkMode(initialDark);
-
-        const toggleTheme = () => {
-            applyDarkMode(!document.documentElement.classList.contains("dark"));
-        };
-
-        document.getElementById("dark-mode-toggle")?.addEventListener("click", toggleTheme);
-        document.getElementById("dark-mode-toggle-mobile")?.addEventListener("click", toggleTheme);
-
         const backToTopButton = document.getElementById("back-to-top");
         window.addEventListener("scroll", () => {
             const shouldShow = window.scrollY > 320;
@@ -649,22 +529,9 @@
         backToTopButton?.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
         });
-
-        const menuToggle = document.getElementById("menu-toggle");
-        const mobileMenu = document.getElementById("mobile-menu");
-
-        menuToggle?.addEventListener("click", () => {
-            const isHidden = mobileMenu.classList.toggle("hidden");
-            menuToggle.setAttribute("aria-expanded", String(!isHidden));
-        });
-
-        document.querySelectorAll("#mobile-menu a").forEach((link) => {
-            link.addEventListener("click", () => {
-                mobileMenu?.classList.add("hidden");
-                menuToggle?.setAttribute("aria-expanded", "false");
-            });
-        });
     </script>
+    <script src="js/theme.js"></script>
+    <script src="js/contact.js"></script>
 </body>
 
 </html>
