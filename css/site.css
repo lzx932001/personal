@@ -49,27 +49,6 @@ html:not(.dark) .chip {
     color: rgb(51 65 85);
 }
 
-.nav-link {
-    position: relative;
-    transition: color 0.2s ease;
-}
-
-.nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.35rem;
-    height: 2px;
-    width: 0;
-    background: #0ea5e9;
-    transition: width 0.2s ease;
-}
-
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
-    width: 100%;
-}
-
 .brand-mark {
     transition: transform 0.2s ease, filter 0.2s ease;
 }
