@@ -1,10 +1,10 @@
 /**
- * Shared dark-mode + mobile menu helpers.
+ * Shared dark-mode helper.
  * Dark-first: defaults to dark unless user chose light.
  */
 (function () {
     const syncThemePressed = (enabled) => {
-        document.querySelectorAll("#dark-mode-toggle, #dark-mode-toggle-mobile").forEach((button) => {
+        document.querySelectorAll("#dark-mode-toggle").forEach((button) => {
             button.setAttribute("aria-pressed", String(enabled));
         });
     };
@@ -28,21 +28,4 @@
     };
 
     document.getElementById("dark-mode-toggle")?.addEventListener("click", toggleTheme);
-    document.getElementById("dark-mode-toggle-mobile")?.addEventListener("click", toggleTheme);
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
-
-    menuToggle?.addEventListener("click", () => {
-        if (!mobileMenu) return;
-        const isHidden = mobileMenu.classList.toggle("hidden");
-        menuToggle.setAttribute("aria-expanded", String(!isHidden));
-    });
-
-    document.querySelectorAll("#mobile-menu a").forEach((link) => {
-        link.addEventListener("click", () => {
-            mobileMenu?.classList.add("hidden");
-            menuToggle?.setAttribute("aria-expanded", "false");
-        });
-    });
 })();
