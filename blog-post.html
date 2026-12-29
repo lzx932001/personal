@@ -50,10 +50,19 @@
                     class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:border-accent-500 hover:text-accent-600 dark:border-white/10 dark:hover:border-accent-400 dark:hover:text-accent-300 sm:px-3.5">
                     Interest
                 </a>
-                <a href="https://lzx932001.github.io/little-customs-play/" target="_blank" rel="noopener noreferrer"
-                    class="shrink-0 whitespace-nowrap rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:border-accent-500 hover:text-accent-600 dark:border-white/10 dark:hover:border-accent-400 dark:hover:text-accent-300 sm:px-3.5">
-                    Mini-game
-                </a>
+                <div class="nav-dropdown" data-minigame-dropdown>
+                    <button type="button" data-minigame-toggle
+                        class="nav-dropdown-toggle shrink-0 whitespace-nowrap rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:border-accent-500 hover:text-accent-600 dark:border-white/10 dark:hover:border-accent-400 dark:hover:text-accent-300 sm:px-3.5"
+                        aria-expanded="false" aria-haspopup="menu" aria-controls="minigame-menu" id="minigame-menu-button">
+                        Mini-game
+                        <svg class="nav-dropdown-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                            <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <ul id="minigame-menu" class="nav-dropdown-menu" data-minigame-menu role="menu"
+                        aria-labelledby="minigame-menu-button" hidden></ul>
+                </div>
                 <button id="dark-mode-toggle" type="button"
                     class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-slate-300 bg-slate-200 transition dark:border-white/10 dark:bg-ink-700"
                     aria-label="Toggle light and dark mode" aria-pressed="true">
@@ -79,6 +88,7 @@
     </footer>
 
     <script src="js/theme.js"></script>
+    <script src="js/minigames.js"></script>
     <script type="module" src="js/blog-post.js"></script>
 </body>
 
